@@ -1,0 +1,36 @@
+.ann {
+    background: var(--green-900);
+    color: #fff;
+    font-size: .85rem;
+}
+
+.ann__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 0;
+    flex-wrap: wrap;
+}
+
+.ann p {
+    margin: 0;
+}
+
+.ann__contact {
+    display: flex;
+    gap: 20px;
+}
+
+.ann a:hover {
+    color: var(--gold);
+}
+
+@media (max-width: 640px) {
+    .ann__contact {
+        display: none;
+    }
+
+    .ann__row {
+        justify-content: center;
+    }
+}

@@ -1,0 +1,73 @@
+.rv__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.rv__card {
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform .3s var(--ease), box-shadow .3s;
+}
+
+.rv__card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.rv__stars {
+  color: var(--gold);
+  letter-spacing: 3px;
+}
+
+.rv__card h4 {
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.rv__card blockquote {
+  margin: 0;
+  color: var(--muted);
+  font-size: .95rem;
+  flex: 1;
+}
+
+.rv__card figcaption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .9rem;
+}
+
+.rv__card small {
+  color: var(--green-500);
+}
+
+.rv__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--green-100);
+  color: var(--green-700);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .rv__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .rv__grid {
+    grid-template-columns: 1fr;
+  }
+}

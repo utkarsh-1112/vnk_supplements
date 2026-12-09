@@ -1,0 +1,31 @@
+.ss {
+    border-top: 1px solid var(--line);
+    padding: 48px 0;
+}
+
+.ss__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.ss h4 {
+    font-family: var(--font-body);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-size: .9rem;
+    color: var(--green-700);
+    margin-bottom: 6px;
+}
+
+.ss p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+@media (max-width: 800px) {
+    .ss__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

@@ -1,0 +1,29 @@
+.tb {
+    background: var(--green-700);
+    color: #fff;
+    overflow: hidden;
+    padding: 16px 0;
+}
+
+.tb__track {
+    display: flex;
+    width: max-content;
+    animation: marquee 30s linear infinite;
+}
+
+.tb:hover .tb__track {
+    animation-play-state: paused;
+}
+
+.tb__item {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    padding: 0 40px;
+    white-space: nowrap;
+}
+
+.tb__item span {
+    opacity: .75;
+    font-size: .9rem;
+}

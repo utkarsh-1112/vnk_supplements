@@ -1,0 +1,13 @@
+.nf {
+    text-align: center;
+    padding: 120px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.nf h1 {
+    font-size: 6rem;
+    color: var(--green-500);
+}

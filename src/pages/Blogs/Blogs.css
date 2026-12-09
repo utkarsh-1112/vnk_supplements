@@ -1,0 +1,4 @@
+.blogs__empty {
+    color: var(--muted);
+    padding: 40px 0 120px;
+}

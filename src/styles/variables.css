@@ -1,0 +1,25 @@
+/* Design tokens. Tweak colours here to match the live site exactly. */
+:root {
+  --green-900: #12301f;
+  --green-700: #1f5a38;
+  --green-500: #2e8b57;
+  --green-100: #e4f2e9;
+  --green-50: #f3faf6;
+  --gold: #f5b942;
+  --ink: #1b1f1d;
+  --muted: #667069;
+  --line: #e3e8e5;
+  --white: #fff;
+  --danger: #d64545;
+
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --shadow-sm: 0 2px 8px rgba(18, 48, 31, 0.06);
+  --shadow-md: 0 12px 32px rgba(18, 48, 31, 0.12);
+  --container: 1200px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,69 @@
+.nl {
+    background: var(--green-100);
+    padding: 72px 0;
+}
+
+.nl__inner {
+    text-align: center;
+    max-width: 620px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.nl h2 {
+    font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+    color: var(--green-900);
+}
+
+.nl p {
+    color: var(--muted);
+    margin: 0;
+}
+
+.nl form {
+    display: flex;
+    width: 100%;
+    background: #fff;
+    border-radius: 999px;
+    padding: 6px;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow .3s;
+}
+
+.nl form:focus-within {
+    box-shadow: 0 0 0 3px var(--green-500);
+}
+
+.nl input {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    padding: 0 20px;
+    font: inherit;
+    background: transparent;
+    min-width: 0;
+}
+
+.nl form button {
+    background: var(--green-700);
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 999px;
+    font-weight: 600;
+    transition: background .2s;
+}
+
+.nl form button:hover {
+    background: var(--green-500);
+}
+
+.nl__ok {
+    color: var(--green-700);
+    font-weight: 600;
+}
+
+.nl__err {
+    color: var(--danger);
+}

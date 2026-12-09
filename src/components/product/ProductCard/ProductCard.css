@@ -1,0 +1,73 @@
+/* Inline quantity stepper (replaces Add once the product is in the cart) */
+.pc__qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  animation: fadeUp .35s var(--ease);
+}
+
+.pc__add {
+  padding: 9px 26px;
+  border: 2px solid var(--green-700);
+  /* the border */
+  border-radius: 999px;
+  /* rounded pill shape */
+  background: transparent;
+  color: var(--green-700);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s, color .2s, transform .2s;
+}
+
+.pc__add:hover {
+  background: var(--green-700);
+  color: #fff;
+}
+
+/* fills green on hover */
+.pc__add:active {
+  transform: scale(.95);
+}
+
+.pc__add:disabled {
+  border-color: var(--line);
+  color: var(--muted);
+  background: transparent;
+  cursor: not-allowed;
+}
+
+.pc__qty button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+
+.pc__qty button:hover {
+  background: var(--green-50);
+  border-color: var(--green-500);
+}
+
+.pc__qty button:active {
+  transform: scale(.9);
+}
+
+.pc__qty b {
+  min-width: 18px;
+  text-align: center;
+  animation: pop .3s var(--ease);
+}
+
+.pc__rm {
+  align-self: flex-end;
+  color: var(--danger);
+  font-size: .85rem;
+  animation: fadeUp .35s var(--ease);
+}
+
+.pc__rm:hover {
+  text-decoration: underline;
+}
