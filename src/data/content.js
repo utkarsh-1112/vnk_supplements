@@ -5,20 +5,50 @@ export const TRUST_BADGES = [
 ]
 
 export const REVIEWS = [
-  { name: 'Steven', product: 'iKIDZ Eye Care Gummies', text: 'I chose iKIDZ because my child spends a lot of time on screens, and I wanted something to complement a balanced diet. The berry flavour made it easy to include in our routine.' },
-  { name: 'Smith Williams', product: 'Lovely Berry Flavour', text: 'My child really enjoys the berry flavour. The gummy format makes it easy to include in our daily routine, and there is no fuss at supplement time.' },
-  { name: 'Lauren Mathews', product: 'So Easy to Add to Our Routine', text: 'It was easy to introduce iKIDZ into our daily routine. Our child enjoys taking it, so there is no constant reminding.' },
-  { name: 'Kizie', product: 'A Daily Gummy They Enjoy', text: 'My child actually looks forward to taking their iKIDZ gummy each day. It has become an easy part of our routine.' },
-  { name: 'Andrea', product: 'iKidz - Berry Flavour', text: 'Our experience has been really positive. The gummies are convenient and my child enjoys the berry flavour.' },
-  { name: 'Caesar', product: 'Kids Multivitamin Gummies', text: 'My child enjoys taking it, so adding iKIDZ to our routine has been simple and hassle free. Definitely recommend.' },
+  { name: 'Steven',
+     product: 'iKIDZ Eye Care Gummies', 
+     text: 'I chose iKIDZ because my child spends a lot of time on screens, and I wanted something to complement a balanced diet. The berry flavour made it easy to include in our routine.'
+     },
+  { name: 'Smith Williams', 
+    product: 'Lovely Berry Flavour', 
+    text: 'My child really enjoys the berry flavour. The gummy format makes it easy to include in our daily routine, and there is no fuss at supplement time.' 
+
+
+  },
+  { name: 'Lauren Mathews',
+    product: 'So Easy to Add to Our Routine', 
+
+    text: 'It was easy to introduce iKIDZ into our daily routine. Our child enjoys taking it, so there is no constant reminding.' 
+  },
+  { name: 'Kizie', 
+    product: 'A Daily Gummy They Enjoy', 
+    text: 'My child actually looks forward to taking their iKIDZ gummy each day. It has become an easy part of our routine.' 
+  },
+  { name: 'Andrea', 
+    product: 'iKidz - Berry Flavour', 
+    text: 'Our experience has been really positive. The gummies are convenient and my child enjoys the berry flavour.' 
+  },
+  { name: 'Caesar', 
+    product: 'Kids Multivitamin Gummies', 
+    text: 'My child enjoys taking it, so adding iKIDZ to our routine has been simple and hassle free. Definitely recommend.' 
+  },
 ]
 
 export const WHY_US = [
-  { title: 'Lab Tested & Certified', text: 'Every batch undergoes rigorous third-party testing to ensure the highest standards of purity, potency, and safety.' },
-  { title: '100% Natural Ingredients', text: 'We use only plant-based, natural ingredients free from artificial additives, colors, and preservatives.' },
-  { title: 'Family Safe Formulas', text: 'Formulated by experts and loved by families. Our products are safe for all ages, from kids to adults.' },
-  { title: 'Fast Acting Results', text: 'Our enhanced absorption formula helps you feel the difference in days, not weeks.' },
-  { title: 'Free Shipping & Easy Returns', text: 'Free UAE delivery with no minimum order, free UK delivery over £100, and a hassle-free 14-day return policy.' },
+  { title: 'Lab Tested & Certified', 
+    text: 'Every batch undergoes rigorous third-party testing to ensure the highest standards of purity, potency, and safety.' 
+  },
+  { title: '100% Natural Ingredients', 
+    text: 'We use only plant-based, natural ingredients free from artificial additives, colors, and preservatives.' 
+  },
+  { title: 'Family Safe Formulas', 
+    text: 'Formulated by experts and loved by families. Our products are safe for all ages, from kids to adults.' 
+  },
+  { title: 'Fast Acting Results', 
+    text: 'Our enhanced absorption formula helps you feel the difference in days, not weeks.' 
+  },
+  { title: 'Free Shipping & Easy Returns', 
+    text: 'Free UAE delivery with no minimum order, free UK delivery over £100, and a hassle-free 14-day return policy.' },
   { title: 'Trusted by 50K+ Families', text: 'Join thousands of satisfied families who trust VNK for their daily wellness needs.' },
 ]
 

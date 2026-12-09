@@ -5,7 +5,8 @@ import { formatPrice } from '../../../utils/formatPrice'
 import './ProductCard.css'
 
 export default function ProductCard({ product }) {
-  const { addItem } = useCart()
+  const { items, addItem, setQty, removeItem } = useCart()
+  const inCart = items.find((i) => i.id === product.id)
   const [img, setImg] = useState(0)
   const { id, title, price, comparePrice, soldOut, images, description } = product
   const cat = [].concat(product.category)[0]
@@ -34,10 +35,19 @@ export default function ProductCard({ product }) {
             <strong>{formatPrice(price)}</strong>
             {comparePrice && <s>{formatPrice(comparePrice)}</s>}
           </div>
-          <button className="pc__add" disabled={soldOut} onClick={() => addItem(product)}>
-            {soldOut ? 'Sold Out' : 'Add'}
-          </button>
+          {!inCart ? (
+            <button className="pc__add" disabled={soldOut} onClick={() => addItem(product)}>
+              {soldOut ? 'Sold Out' : 'Add'}
+            </button>
+          ) : (
+            <div className="pc__qty">
+              <button aria-label="Decrease quantity" onClick={() => (inCart.qty > 1 ? setQty(id, inCart.qty - 1) : removeItem(id))}>−</button>
+              <b key={inCart.qty}>{inCart.qty}</b>
+              <button aria-label="Increase quantity" onClick={() => setQty(id, inCart.qty + 1)}>+</button>
+            </div>
+          )}
         </div>
+        {inCart && <button className="pc__rm" onClick={() => removeItem(id)}>Remove</button>}
       </div>
     </article>
   )
