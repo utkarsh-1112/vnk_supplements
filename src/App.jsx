@@ -5,6 +5,7 @@ import Collection from './pages/Collection/Collection'
 import ProductDetail from './pages/ProductDetail/ProductDetail'
 import Contact from './pages/Contact/Contact'
 import Blogs from './pages/Blogs/Blogs'
+import Login from './pages/Login/login'
 import NotFound from './pages/NotFound/NotFound'
 
 export default function App() {
@@ -16,6 +17,7 @@ export default function App() {
         <Route path="/products/:id" element={<ProductDetail />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/blogs" element={<Blogs />} />
+        <Route path="/login" element={<Login />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
