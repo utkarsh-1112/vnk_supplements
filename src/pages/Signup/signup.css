@@ -1,0 +1,7 @@
+/* Signup-only styles. Card, inputs, buttons come from ../Login/Login.css */
+.signup__terms {
+    margin: 0;
+    text-align: center;
+    font-size: .8rem;
+    color: var(--muted);
+}

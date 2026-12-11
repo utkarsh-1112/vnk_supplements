@@ -1,27 +1,49 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { login, register } from '../../services/authService'
+import { login } from '../../services/authService'
 import './Login.css'
+
+const COUNTRY_CODES = [
+  { code: '+971', label: 'UAE +971' },
+  { code: '+91', label: 'India +91' },
+  { code: '+44', label: 'UK +44' },
+  { code: '+1', label: 'US +1' },
+]
 
 export default function Login() {
   const navigate = useNavigate()
-  const [mode, setMode] = useState('login')            // 'login' | 'signup'
-  const [form, setForm] = useState({ name: '', email: '', password: '' })
+  const [method, setMethod] = useState('email')              // 'email' | 'phone'
+  const [form, setForm] = useState({ email: '', countryCode: '+971', phone: '', password: '' })
   const [showPw, setShowPw] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
-  const isSignup = mode === 'signup'
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value })
 
-  const switchMode = () => {
-    setMode(isSignup ? 'login' : 'signup')
+  // phone box accepts digits only
+  const setPhone = (e) => setForm({ ...form, phone: e.target.value.replace(/\D/g, '') })
+
+  const switchMethod = (m) => {
+    setMethod(m)
     setError('')
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     setError('')
+
+    // build the credentials the backend expects
+    let credentials
+    if (method === 'email') {
+      credentials = { email: form.email.trim(), password: form.password }
+    } else {
+      const digits = form.phone.replace(/^0+/, '')            // drop leading zero: 0501234567 -> 501234567
+      if (digits.length < 7 || digits.length > 12) {
+        setError('Please enter a valid phone number.')
+        return
+      }
+      credentials = { phone: `${form.countryCode}${digits}`, password: form.password }
+    }
 
     if (form.password.length < 6) {
       setError('Password must be at least 6 characters.')
@@ -30,9 +52,8 @@ export default function Login() {
 
     setLoading(true)
     try {
-      if (isSignup) await register(form)
-      else await login(form.email, form.password)
-      navigate('/')                                    // go to home after success
+      await login(credentials)
+      navigate('/')
     } catch (err) {
       setError(err.message || 'Something went wrong. Please try again.')
     } finally {
@@ -43,23 +64,36 @@ export default function Login() {
   return (
     <section className="auth">
       <div className="auth__card">
-        <h1>{isSignup ? 'Create account' : 'Welcome back'}</h1>
-        <p className="auth__sub">
-          {isSignup ? 'Join VNK for natural wellness delivered to your door.' : 'Log in to your VNK account.'}
-        </p>
+        <h1>Welcome back</h1>
+        <p className="auth__sub">Log in to your VNK account.</p>
+
+        {/* Email / Phone switch */}
+        <div className="auth__tabs" role="tablist">
+          <button type="button" role="tab" aria-selected={method === 'email'}
+            className={method === 'email' ? 'is-on' : ''} onClick={() => switchMethod('email')}>Email</button>
+          <button type="button" role="tab" aria-selected={method === 'phone'}
+            className={method === 'phone' ? 'is-on' : ''} onClick={() => switchMethod('phone')}>Phone</button>
+        </div>
 
         <form onSubmit={handleSubmit} className="auth__form" noValidate>
-          {isSignup && (
+          {method === 'email' ? (
             <label>
-              Full name
-              <input type="text" required placeholder="Your name" value={form.name} onChange={set('name')} />
+              Email
+              <input type="email" required placeholder="you@example.com"
+                value={form.email} onChange={set('email')} autoComplete="email" />
+            </label>
+          ) : (
+            <label>
+              Phone number
+              <div className="auth__phone">
+                <select value={form.countryCode} onChange={set('countryCode')} aria-label="Country code">
+                  {COUNTRY_CODES.map((c) => <option key={c.code} value={c.code}>{c.label}</option>)}
+                </select>
+                <input type="tel" inputMode="numeric" required placeholder="50 123 4567"
+                  value={form.phone} onChange={setPhone} autoComplete="tel-national" />
+              </div>
             </label>
           )}
-
-          <label>
-            Email
-            <input type="email" required placeholder="you@example.com" value={form.email} onChange={set('email')} autoComplete="email" />
-          </label>
 
           <label>
             Password
@@ -70,24 +104,23 @@ export default function Login() {
                 placeholder="••••••••"
                 value={form.password}
                 onChange={set('password')}
-                autoComplete={isSignup ? 'new-password' : 'current-password'}
+                autoComplete="current-password"
               />
               <button type="button" onClick={() => setShowPw(!showPw)}>{showPw ? 'Hide' : 'Show'}</button>
             </div>
           </label>
 
-          {!isSignup && <Link to="/forgot-password" className="auth__forgot">Forgot password?</Link>}
+          <Link to="/forgot-password" className="auth__forgot">Forgot password?</Link>
 
           {error && <p className="auth__error" role="alert">{error}</p>}
 
           <button className="auth__submit" disabled={loading}>
-            {loading ? 'Please wait…' : isSignup ? 'Sign up' : 'Log in'}
+            {loading ? 'Please wait…' : 'Log in'}
           </button>
         </form>
 
         <p className="auth__switch">
-          {isSignup ? 'Already have an account?' : 'New to VNK?'}{' '}
-          <button type="button" onClick={switchMode}>{isSignup ? 'Log in' : 'Create an account'}</button>
+          New to VNK? <Link to="/signup">Create an account</Link>
         </p>
       </div>
     </section>
