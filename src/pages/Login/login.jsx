@@ -40,11 +40,6 @@ export default function Login() {
       credentials = { phone: `${form.countryCode}${digits}`, password: form.password }
     }
 
-    if (form.password.length < 6) {
-      setError('Password must be at least 6 characters.')
-      return
-    }
-
     setLoading(true)
     try {
       await login(credentials)

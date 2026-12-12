@@ -23,13 +23,13 @@ export default function Signup() {
     setError('')
 
     if (!isValidPhone(form.phone)) return setError('Please enter a valid phone number.')
-    if (form.password.length < 6) return setError('Password must be at least 6 characters.')
+    if (form.password.length < 8) return setError('Password must be at least 8 characters.')
     if (form.password !== form.confirm) return setError('Passwords do not match.')
 
     setLoading(true)
     try {
       await register({
-        name: form.name.trim(),
+        full_name: form.name.trim(),
         email: form.email.trim(),
         phone: toE164(form.countryCode, form.phone),     // e.g. "+971501234567"
         password: form.password,
@@ -77,7 +77,7 @@ export default function Signup() {
               <input
                 type={showPw ? 'text' : 'password'}
                 required
-                placeholder="At least 6 characters"
+                placeholder="At least 8 characters"
                 value={form.password}
                 onChange={set('password')}
                 autoComplete="new-password"

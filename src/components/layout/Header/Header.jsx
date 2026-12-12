@@ -24,11 +24,11 @@ export default function Header() {
 
         <div className="hdr__actions">
           <Link to="/search" aria-label="Search">Search</Link>
-          <Link to="/login" aria-label="Log in">Log in</Link>
           <button className="hdr__cart" onClick={openCart} aria-label="Open cart">
             Cart
             {count > 0 && <span key={count} className="hdr__badge">{count}</span>}
           </button>
+          <Link to="/login" aria-label="Log in">Log in</Link>
         </div>
       </div>
     </header>

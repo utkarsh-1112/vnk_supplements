@@ -3,10 +3,23 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  resolve: { alias: { '@': '/src' } },
+  resolve: {
+    alias: {
+      '@': '/src',
+    },
+  },
   server: {
     port: 5173,
-    // Backend teammate: point this at your API server so /api/* works without CORS
-    proxy: { '/api': { target: 'http://localhost:5000', changeOrigin: true } },
+    proxy: {
+      '/api': {
+        target: 'https://monoxide-reexamine-washstand.ngrok-free.dev',
+        changeOrigin: true,
+        secure: true,
+        rewrite: (path) => `/new${path}`,
+        headers: {
+          'ngrok-skip-browser-warning': 'true',
+        },
+      },
+    },
   },
 })

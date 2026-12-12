@@ -13,8 +13,8 @@ export default function Collection() {
 
   useEffect(() => {
     setLoading(true)
-    getProducts(slug === 'all' ? undefined : slug).then(setProducts).finally(() => setLoading(false))
-  }, [slug])
+    getProducts(slug === 'all' ? undefined : slug).then((d) => setProducts(Array.isArray(d) ? d : [])).finally(() => setLoading(false))
+    }, [slug])
 
   return (
     <div className="container">

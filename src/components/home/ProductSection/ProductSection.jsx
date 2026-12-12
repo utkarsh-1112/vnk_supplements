@@ -9,7 +9,7 @@ export default function ProductSection({ category, title, subtitle, tint }) {
   const [products, setProducts] = useState([])
   const ref = useReveal()
 
-  useEffect(() => { getProducts(category).then(setProducts) }, [category])
+  useEffect(() => { getProducts(category).then((d) => setProducts(Array.isArray(d) ? d : [])) }, [category])
 
   return (
     <section className={`section ${tint ? 'section--tint' : ''}`}>
