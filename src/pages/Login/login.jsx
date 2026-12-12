@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { login } from '../../services/authService'
 import { COUNTRY_CODES } from '../../data/countryCodes'
 import { toE164, isValidPhone } from '../../utils/phone'
+import { getCurrentCustomer } from '@/services/authService'
 import './Login.css'
 
 export default function Login() {
@@ -42,7 +43,13 @@ export default function Login() {
 
     setLoading(true)
     try {
-      await login(credentials)
+      const result = await login(credentials)
+
+      const customer = await getCurrentCustomer()
+
+      console.log('Login response:', result)
+      console.log('Authenticated customer:', customer)
+
       navigate('/')
     } catch (err) {
       setError(err.message || 'Something went wrong. Please try again.')
