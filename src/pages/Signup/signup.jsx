@@ -1,28 +1,39 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { register } from '../../services/authService'
-import '../Login/Login.css'      // shared card / input / button styles
+import { COUNTRY_CODES } from '../../data/countryCodes'
+import { toE164, isValidPhone } from '../../utils/phone'
+import '../Login/Login.css'      // shared card / input / button / phone styles
 import './Signup.css'            // signup-only styles
 
 export default function Signup() {
   const navigate = useNavigate()
-  const [form, setForm] = useState({ name: '', email: '', password: '', confirm: '' })
+  const [form, setForm] = useState({
+    name: '', email: '', countryCode: '+971', phone: '', password: '', confirm: '',
+  })
   const [showPw, setShowPw] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value })
+  const setPhone = (e) => setForm({ ...form, phone: e.target.value.replace(/\D/g, '') })   // digits only
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     setError('')
 
+    if (!isValidPhone(form.phone)) return setError('Please enter a valid phone number.')
     if (form.password.length < 6) return setError('Password must be at least 6 characters.')
     if (form.password !== form.confirm) return setError('Passwords do not match.')
 
     setLoading(true)
     try {
-      await register({ name: form.name, email: form.email, password: form.password })
+      await register({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        phone: toE164(form.countryCode, form.phone),     // e.g. "+971501234567"
+        password: form.password,
+      })
       navigate('/login')               // after signing up, go to login
     } catch (err) {
       setError(err.message || 'Something went wrong. Please try again.')
@@ -47,6 +58,18 @@ export default function Signup() {
             Email
             <input type="email" required placeholder="you@example.com" value={form.email} onChange={set('email')} autoComplete="email" />
           </label>
+
+          <label>
+            Phone number
+            <div className="auth__phone">
+              <select value={form.countryCode} onChange={set('countryCode')} aria-label="Country code">
+                {COUNTRY_CODES.map((c) => <option key={c.code} value={c.code}>{c.label}</option>)}
+              </select>
+              <input type="tel" inputMode="numeric" required placeholder="50 123 4567"
+                value={form.phone} onChange={setPhone} autoComplete="tel-national" />
+            </div>
+          </label>
+          <small className="signup__hint">You can log in with either your email or your phone number.</small>
 
           <label>
             Password

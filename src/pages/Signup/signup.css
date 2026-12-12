@@ -1,4 +1,10 @@
-/* Signup-only styles. Card, inputs, buttons come from ../Login/Login.css */
+/* Signup-only styles. Card, inputs, buttons, phone box come from ../Login/Login.css */
+.signup__hint {
+    margin-top: -10px;
+    color: var(--muted);
+    font-size: .8rem;
+}
+
 .signup__terms {
     margin: 0;
     text-align: center;

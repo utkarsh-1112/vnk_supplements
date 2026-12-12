@@ -1,14 +1,9 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { login } from '../../services/authService'
+import { COUNTRY_CODES } from '../../data/countryCodes'
+import { toE164, isValidPhone } from '../../utils/phone'
 import './Login.css'
-
-const COUNTRY_CODES = [
-  { code: '+971', label: 'UAE +971' },
-  { code: '+91', label: 'India +91' },
-  { code: '+44', label: 'UK +44' },
-  { code: '+1', label: 'US +1' },
-]
 
 export default function Login() {
   const navigate = useNavigate()
@@ -37,7 +32,7 @@ export default function Login() {
     if (method === 'email') {
       credentials = { email: form.email.trim(), password: form.password }
     } else {
-      const digits = form.phone.replace(/^0+/, '')            // drop leading zero: 0501234567 -> 501234567
+      const digits = form.phone.replace(/^0+/, '')            // drop leading zero
       if (digits.length < 7 || digits.length > 12) {
         setError('Please enter a valid phone number.')
         return
