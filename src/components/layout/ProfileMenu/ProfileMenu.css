@@ -1,0 +1,101 @@
+.pm {
+    position: relative;
+}
+
+.pm__btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 6px;
+    border-radius: 999px;
+    font-weight: 500;
+}
+
+.pm__avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--green-700);
+    color: #fff;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+}
+
+.pm__name {
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pm__drop {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    min-width: 190px;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    display: grid;
+    gap: 2px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity .25s var(--ease), transform .25s var(--ease), visibility .25s;
+    z-index: 60;
+}
+
+/* invisible bridge so the menu doesn't close while the cursor travels down to it */
+.pm__drop::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -12px;
+    height: 12px;
+}
+
+.pm:hover .pm__drop,
+.pm:focus-within .pm__drop,
+.pm.is-open .pm__drop {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.pm__drop a,
+.pm__drop button {
+    text-align: left;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    font-size: .95rem;
+    transition: background .2s, color .2s;
+}
+
+.pm__drop a:hover,
+.pm__drop button:hover {
+    background: var(--green-50);
+    color: var(--green-700);
+}
+
+.pm__logout {
+    color: var(--danger);
+    border-top: 1px solid var(--line);
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm) !important;
+    margin-top: 4px;
+}
+
+.pm__logout:hover {
+    background: #fdecec !important;
+    color: var(--danger) !important;
+}
+
+@media (max-width: 560px) {
+    .pm__name {
+        display: none;
+    }
+}

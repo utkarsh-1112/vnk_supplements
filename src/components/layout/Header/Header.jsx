@@ -1,12 +1,15 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { NAV_LINKS, SITE } from '../../../data/site'
+import { useAuth } from '../../../context/AuthContext'
+import ProfileMenu from '../ProfileMenu/ProfileMenu'
 import { useCart } from '../../../context/CartContext'
 import './Header.css'
 
 export default function Header() {
   const [menu, setMenu] = useState(false)
   const { count, openCart } = useCart()
+  const { isLoggedIn, loading } = useAuth()
 
   return (
     <header className="hdr">
@@ -28,7 +31,7 @@ export default function Header() {
             Cart
             {count > 0 && <span key={count} className="hdr__badge">{count}</span>}
           </button>
-          <Link to="/login" aria-label="Log in">Log in</Link>
+          {loading ? null : isLoggedIn ? <ProfileMenu /> : <Link to="/login" aria-label="Log in">Log in</Link>}
         </div>
       </div>
     </header>

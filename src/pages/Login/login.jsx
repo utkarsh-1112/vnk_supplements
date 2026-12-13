@@ -3,11 +3,12 @@ import { Link, useNavigate } from 'react-router-dom'
 import { login } from '../../services/authService'
 import { COUNTRY_CODES } from '../../data/countryCodes'
 import { toE164, isValidPhone } from '../../utils/phone'
-import { getCurrentCustomer } from '@/services/authService'
+import { useAuth } from '../../context/AuthContext'
 import './Login.css'
 
 export default function Login() {
   const navigate = useNavigate()
+  const { loadCustomer } = useAuth()
   const [method, setMethod] = useState('email')              // 'email' | 'phone'
   const [form, setForm] = useState({ email: '', countryCode: '+971', phone: '', password: '' })
   const [showPw, setShowPw] = useState(false)
@@ -43,13 +44,8 @@ export default function Login() {
 
     setLoading(true)
     try {
-      const result = await login(credentials)
-
-      const customer = await getCurrentCustomer()
-
-      console.log('Login response:', result)
-      console.log('Authenticated customer:', customer)
-
+      await login(credentials)       // saves the token
+      await loadCustomer()           // GET /auth/me -> who is logged in
       navigate('/')
     } catch (err) {
       setError(err.message || 'Something went wrong. Please try again.')

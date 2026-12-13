@@ -121,7 +121,7 @@
     padding: 12px 0;
   }
 
-  .hdr__actions a {
+  .hdr__actions>a {
     display: none;
   }
 }
