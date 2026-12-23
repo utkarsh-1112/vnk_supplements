@@ -16,6 +16,7 @@ export default function Footer() {
         </div>
 
         <div>
+          
           <h4>Shop</h4>
           <ul>
             <li><Link to="/search">Search</Link></li>
