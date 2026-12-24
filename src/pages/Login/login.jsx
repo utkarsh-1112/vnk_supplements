@@ -25,34 +25,54 @@ export default function Login() {
     setError('')
   }
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setError('')
+  
+const handleSubmit = async (e) => {
+  e.preventDefault()
+  setError('')
 
-    // build the credentials the backend expects
-    let credentials
-    if (method === 'email') {
-      credentials = { email: form.email.trim(), password: form.password }
-    } else {
-      const digits = form.phone.replace(/^0+/, '')            // drop leading zero
-      if (digits.length < 7 || digits.length > 12) {
-        setError('Please enter a valid phone number.')
-        return
-      }
-      credentials = { phone: `${form.countryCode}${digits}`, password: form.password }
+  let identifier = ''
+
+  if (method === 'email') {
+    identifier = form.email.trim()
+
+    if (!identifier) {
+      setError('Please enter your email.')
+      return
+    }
+  } else {
+    const digits = form.phone.replace(/^0+/, '')
+
+    if (digits.length < 7 || digits.length > 12) {
+      setError('Please enter a valid phone number.')
+      return
     }
 
-    setLoading(true)
-    try {
-      await login(credentials)       // saves the token
-      await loadCustomer()           // GET /auth/me -> who is logged in
-      navigate('/')
-    } catch (err) {
-      setError(err.message || 'Something went wrong. Please try again.')
-    } finally {
-      setLoading(false)
-    }
+    identifier = `${form.countryCode}${digits}`
   }
+
+  if (!form.password) {
+    setError('Please enter your password.')
+    return
+  }
+
+  const credentials = {
+    identifier,
+    password: form.password,
+  }
+
+  setLoading(true)
+
+  try {
+    await login(credentials)
+    await loadCustomer()
+    navigate('/')
+  } catch (err) {
+    setError(err.message || 'Something went wrong. Please try again.')
+  } finally {
+    setLoading(false)
+  }
+}
+
 
   return (
     <section className="auth">
